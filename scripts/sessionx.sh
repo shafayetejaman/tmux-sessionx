@@ -105,7 +105,7 @@ handle_output() {
                 target=$d_target
             else
                 tmux new-session -d -s "$d_target" -c "$target" -n "opencode"
-                tmux send-keys -t "$d_target:1" "opencode --port" C-m
+                tmux send-keys -t "$d_target:1" "opencode" C-m
                 tmux new-window -t "$d_target" -c "$target" -n "nvim"
                 tmux send-keys -t "$d_target:2" "nvim ." C-m
                 tmux new-window -t "$d_target" -c "$target" -n "shell"
